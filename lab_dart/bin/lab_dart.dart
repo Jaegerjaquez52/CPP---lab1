@@ -36,7 +36,6 @@ Future<void> main(List<String> arguments) async {
         stdout.writeln('Невірний пункт меню. Спробуйте ще раз.');
     }
 
-    // Щоб встигнути прочитати результат, перш ніж екран очиститься.
     if (running) {
       stdout.write('\nНатисніть Enter, щоб продовжити…');
       stdin.readLineSync();
@@ -46,13 +45,11 @@ Future<void> main(List<String> arguments) async {
   api.close();
 }
 
-/// Очищає консоль (Windows / Linux / macOS).
 void _clearScreen() {
   if (stdout.supportsAnsiEscapes) {
     stdout.write('\x1B[2J\x1B[H');
     return;
   }
-  // Запасний варіант для старої консолі Windows.
   Process.runSync(Platform.isWindows ? 'cls' : 'clear', [], runInShell: true);
 }
 
