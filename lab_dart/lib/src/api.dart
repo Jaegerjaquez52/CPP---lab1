@@ -4,9 +4,6 @@ import 'package:http/http.dart' as http;
 
 import 'models.dart';
 
-/// Запити до TheMealDB.
-///
-/// [client] передається ззовні, щоб у тестах підставити MockClient.
 class MealApi {
   MealApi({http.Client? client}) : _client = client ?? http.Client();
 
