@@ -1,6 +1,6 @@
 library;
 
-/// Спільний toJson() для моделей (вимога методички).
+/// Спільний toJson() для моделей.
 abstract class Storable {
   Map<String, Object?> toJson();
 }
@@ -60,7 +60,6 @@ class Meal implements Storable {
   final String thumbUrl;
   final List<Ingredient> ingredients;
 
-  /// З відповіді API або з нашого data.json (після toJson).
   static Meal fromJson(Map<String, Object?> json) {
     final List<Ingredient> ingredients = [];
 
