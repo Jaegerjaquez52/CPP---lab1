@@ -9,7 +9,6 @@ class MealApi {
 
   final http.Client _client;
 
-  /// GET /api/json/v1/1/search.php?s=...
   Future<List<Meal>> search(String query) async {
     final uri = Uri.https('www.themealdb.com', '/api/json/v1/1/search.php', {
       's': query,
